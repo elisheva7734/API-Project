@@ -39,16 +39,29 @@ namespace API_Project.Controllers
                 contact);
         }
 
-        //// PUT api/<ContactController>/5
-        //[HttpPut("{id}")]
-        //public void Put(int id, [FromBody] string value)
-        //{
-        //}
+        // PUT api/<ContactController>/5
+        [HttpPut("{id}")]
+        public ActionResult<Contact> Put(int id, [FromBody] Contact c)
+        {
+            Contact contact = ContactData.contacts.FirstOrDefault(contact => contact.Id == id.ToString());
+            if(contact == null)
+                return NotFound();
+            contact.FirstName = c.FirstName;
+            contact.LastName = c.LastName;
+            contact.Email = c.Email;
+            contact.Phone = c.Phone;
+                return Ok(contact);
+        }
 
-        //// DELETE api/<ContactController>/5
-        //[HttpDelete("{id}")]
-        //public void Delete(int id)
-        //{
-        //}
+        // DELETE api/<ContactController>/5
+        [HttpDelete("{id}")]
+        public ActionResult<Contact> Delete(int id)
+        {
+            Contact contact = ContactData.contacts.FirstOrDefault(contact => contact.Id == id.ToString());
+            if(contact == null)
+                return NotFound();
+            return Ok(ContactData.contacts.Remove(contact));
+
+        }
     }
 }
